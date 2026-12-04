@@ -62,7 +62,7 @@
 
 - Statamic 6 support
 - [new] Configurable `pins_path` option for pin view templates
-- [break] There are a couple of breaking changes, refer to the [upgrade guide](https://jacksleight.dev/docs/bard-texstyle/upgrade-3-to-4) for more information
+- [break] There are a couple of breaking changes, refer to the [upgrade guide](https://jacksleight.com/code/statamic-bard-texstyle/upgrade-guides/v3-to-v4) for more information
 - Dropped support for Statamic 5
 
 ## 3.6.0 (2025-08-08)
@@ -178,7 +178,7 @@
 - [fix] Glitchy styles menu and attribute panel scrolling
 - [fix] Link type control panel CSS
 - Tweak styles button text size and style
-- Undeprecate legacy type names and [clarify change](https://jacksleight.dev/docs/bard-texstyle/upgrade-2-to-3#type-names) in upgrade guide
+- Undeprecate legacy type names and [clarify change](https://jacksleight.com/code/statamic-bard-texstyle/upgrade-guides/v2-to-v3#type-names) in upgrade guide
 
 ## 3.0.2 (2023-05-04)
 
@@ -198,7 +198,7 @@
 - [new] Different attributes can be added per heading level
 - [new] Select added as an attribute field type
 - [fix] Blank attribute values saving as empty strings
-- [break] There are a couple of breaking changes, refer to the [upgrade guide](https://jacksleight.dev/docs/bard-texstyle/upgrade-2-to-3) for more information
+- [break] There are a couple of breaking changes, refer to the [upgrade guide](https://jacksleight.com/code/statamic-bard-texstyle/upgrade-guides/v2-to-v3) for more information
 - Simpler and more consistent configuration format
 - Dropped support for Statamic 3
 
@@ -208,7 +208,7 @@
 
 ## 2.1.0 (2023-02-13)
 
-- [new] [Pro edition](https://jacksleight.dev/posts/introducing-bard-texstyle-pro-edition) 🚀
+- [new] [Pro edition](https://jacksleight.com/blog/introducing-bard-texstyle-pro-edition) 🚀
 - [new] Style selection menu (Pro)
 - [new] Attribute editor panel (Pro)
 - [new] Container div styles (Pro)
@@ -228,7 +228,7 @@
 - [new] Built-in and custom icon options
 - [new] Support for multiple sets of default classes
 - [new] Support for Bard's `save_html` option
-- [new] Brand new [documentation](https://jacksleight.dev/docs/bard-texstyle) 
+- [new] Brand new [documentation](https://jacksleight.com/code/statamic-bard-texstyle) 
 - The Bard Paragraph Style config format is [deprecated](https://github.com/jacksleight/statamic-bard-texstyle/blob/4.2.5/MIGRATION.md)
 - Bard Mutator is no longer a dependency
 - Dropped support for Statamic 3.3 and lower
