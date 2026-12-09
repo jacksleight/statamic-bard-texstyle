@@ -96,8 +96,8 @@ export default {
     methods: {
         addPin(handle) {
             const id = uniqid();
-            const values = { ...this.bard.meta.btsPins.defaults[handle], type: handle };
-            const meta = this.bard.meta.btsPins.new[handle];
+            const values = { ...clone(this.bard.meta.btsPins.defaults[handle]), type: handle };
+            const meta = clone(this.bard.meta.btsPins.new[handle]);
             this.updatePinMeta(id, meta);
             this.$nextTick(() => {
                 this.editor.commands.btsInsertPin({ id, values });

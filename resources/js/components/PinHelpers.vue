@@ -20,7 +20,7 @@ export default {
             const old_id = attrs.id;
             const id = uniqid();
             const values = attrs.values;
-            const meta = this.bard.meta.btsPins?.existing[old_id] || this.bard.meta.btsPins?.defaults[values.type] || {};
+            const meta = clone(this.bard.meta.btsPins?.existing[old_id] || this.bard.meta.btsPins?.new[values.type] || {});
             
             setTimeout(() => {
                 this.updatePinMeta(id, meta);
