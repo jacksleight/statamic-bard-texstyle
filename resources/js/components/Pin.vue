@@ -61,11 +61,24 @@
 </template>
 
 <script>
-import { watch } from 'vue';
+import { toRaw, watch } from 'vue';
 import { Icon, Stack, StackContent, StackFooter } from '@statamic/cms/ui';
 import { PublishFields as Fields, PublishFieldsProvider as FieldsProvider } from '@statamic/cms/ui';
 import { injectPublishContext } from '@statamic/cms/ui';
 import PinHelpers from './PinHelpers.vue';
+
+const pinPaths = new WeakMap();
+
+function findPinPaths(nodes, prefix = '', paths = {}) {
+    (nodes || []).forEach((node, i) => {
+        if (node.type === 'btsPin') {
+            paths[node.attrs.id] = `${prefix}${i}.attrs.values`;
+        }
+        findPinPaths(node.content, `${prefix}${i}.content.`, paths);
+    });
+
+    return paths;
+}
 
 export default {
 
@@ -106,19 +119,30 @@ export default {
     },
 
     mounted() {
-        setTimeout(() => {
-            this.initializing = true;
-            this.$nextTick(() => {
-                this.initializing = false;
-            });
-        }, 0);
+        watch(
+            () => ! this.isUnknown && this.path,
+            (path) => {
+                if (! path) return;
+
+                setTimeout(() => {
+                    this.initializing = true;
+                    this.$nextTick(() => {
+                        this.initializing = false;
+                    });
+                }, 0);
+            },
+            { immediate: true }
+        );
 
         watch(
-            () => data_get(this.bard.publishContainer.values, this.fieldPathPrefix),
+            () => this.path && data_get(this.bard.publishContainer.values, this.fieldPathPrefix),
             (values) => {
                 if (! values) return;
 
-                this.updateAttributes({ values });
+                const json = JSON.stringify(values);
+                if (json === JSON.stringify(this.values)) return;
+
+                this.updateAttributes({ values: JSON.parse(json) });
             },
             { deep: true }
         );
@@ -143,11 +167,13 @@ export default {
         meta() {
             return this.bard.meta.btsPins.existing[this.id] || {};
         },
-        fieldPathPrefix() {
+        bardPath() {
             const fpf = this.bard.fieldPathPrefix;
             const handle = this.bard.handle;
-            const prefix = fpf ? `${fpf}.${handle}` : handle;
-            return `${prefix}.${this.path}`;
+            return fpf ? `${fpf}.${handle}` : handle;
+        },
+        fieldPathPrefix() {
+            return `${this.bardPath}.${this.path}`;
         },
         metaPathPrefix() {
             const mpp = this.bard.metaPathPrefix;
@@ -158,15 +184,15 @@ export default {
         parentName() {
             return this.bard.name;
         },
-        index() {
-            const pos = this.editor.view.state.doc.resolve(this.getPos());
-            return Array(pos.depth + 1).fill(null).map((blank, depth) => pos.index(depth));
-        },
         path() {
-            const last = this.index.length - 1;
-            return this.index.map((key, i) => {
-                return i === last ? `${key}.attrs.values` : `${key}.content`;
-            }).join('.');
+            const value = toRaw(data_get(this.bard.publishContainer.values, this.bardPath));
+            if (! Array.isArray(value)) return null;
+
+            if (! pinPaths.has(value)) {
+                pinPaths.set(value, findPinPaths(value));
+            }
+
+            return pinPaths.get(value)[this.id] || null;
         },
         hasError() {
             return Object.keys(this.bard.publishContainer.errors).some(key => key.startsWith(this.fieldPathPrefix));
