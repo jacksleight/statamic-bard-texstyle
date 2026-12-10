@@ -120,9 +120,12 @@ export default {
 
     mounted() {
         watch(
-            () => ! this.isUnknown && this.path && this.fieldPathPrefix,
-            (fieldPathPrefix) => {
-                if (! fieldPathPrefix) {
+            () => ! this.isUnknown && this.path && [
+                this.fieldPathPrefix,
+                JSON.stringify(data_get(this.bard.publishContainer.values, this.fieldPathPrefix)),
+            ].join(),
+            (key) => {
+                if (! key || this.panelActive) {
                     return;
                 }
 
