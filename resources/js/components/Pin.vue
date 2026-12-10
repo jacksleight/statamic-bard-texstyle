@@ -182,10 +182,7 @@ export default {
             return `${this.bardPath}.${this.path}`;
         },
         metaPathPrefix() {
-            const mpp = this.bard.metaPathPrefix;
-            const handle = this.bard.handle;
-            const prefix = mpp ? `${mpp}.${handle}` : handle;
-            return `${prefix}.btsPins.existing.${this.id}`;
+            return `${this.pinsMetaPath()}.${this.id}`;
         },
         parentName() {
             return this.bard.name;

@@ -99,9 +99,7 @@ export default {
             const values = { ...clone(this.bard.meta.btsPins.defaults[handle]), type: handle };
             const meta = this.bard.meta.btsPins.new[handle];
             this.updatePinMeta(id, meta);
-            this.$nextTick(() => {
-                this.editor.commands.btsInsertPin({ id, values });
-            });
+            this.editor.commands.btsInsertPin({ id, values });
         },
         close() {
             this.$emit('close');
