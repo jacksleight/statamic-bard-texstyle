@@ -122,7 +122,9 @@ export default {
         watch(
             () => ! this.isUnknown && this.path,
             (path) => {
-                if (! path) return;
+                if (! path) {
+                    return;
+                }
 
                 setTimeout(() => {
                     this.initializing = true;
@@ -137,10 +139,14 @@ export default {
         watch(
             () => this.path && data_get(this.bard.publishContainer.values, this.fieldPathPrefix),
             (values) => {
-                if (! values) return;
+                if (! values) {
+                    return;
+                }
 
                 const json = JSON.stringify(values);
-                if (json === JSON.stringify(this.values)) return;
+                if (json === JSON.stringify(this.values)) {
+                    return;
+                }
 
                 this.updateAttributes({ values: JSON.parse(json) });
             },
@@ -186,7 +192,9 @@ export default {
         },
         path() {
             const value = toRaw(data_get(this.bard.publishContainer.values, this.bardPath));
-            if (! Array.isArray(value)) return null;
+            if (! Array.isArray(value)) {
+                return null;
+            }
 
             if (! pinPaths.has(value)) {
                 pinPaths.set(value, findPinPaths(value));
@@ -224,7 +232,9 @@ export default {
         previewText() {
             return Object.entries(data_get(this.previews, this.fieldPathPrefix) || {})
                 .filter(([handle, value]) => {
-                    if (!handle.endsWith('_')) return false;
+                    if (!handle.endsWith('_')) {
+                        return false;
+                    }
                     handle = handle.substr(0, handle.length - 1); // Remove the trailing underscore.
                     const config = this.fields.find((f) => f.handle === handle) || {};
                     return config.preview;
