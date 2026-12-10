@@ -1,0 +1,92 @@
+title: Nested
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: Title
+      required: true
+      validate:
+        - required
+  -
+    handle: summary
+    field:
+      type: text
+      display: Summary
+      instructions: 'One line shown on the index page.'
+  -
+    handle: replicator
+    field:
+      type: replicator
+      display: Replicator
+      sets:
+        main:
+          display: Main
+          sets:
+            text:
+              display: Text
+              fields:
+                -
+                  handle: body
+                  field:
+                    type: bard
+                    display: Body
+                    container: assets
+                    remove_empty_nodes: false
+                    bts_pins:
+                      - icon
+                      - footnote
+                    buttons:
+                      - bts_pins
+                      - bold
+                      - italic
+  -
+    handle: grid
+    field:
+      type: grid
+      display: Grid
+      fields:
+        -
+          handle: body
+          field:
+            type: bard
+            display: Body
+            container: assets
+            remove_empty_nodes: false
+            bts_pins:
+              - icon
+              - footnote
+            buttons:
+              - bts_pins
+              - bold
+              - italic
+  -
+    handle: content
+    field:
+      type: bard
+      display: Content
+      remove_empty_nodes: false
+      buttons:
+        - bold
+        - italic
+      sets:
+        main:
+          display: Main
+          sets:
+            text:
+              display: Text
+              fields:
+                -
+                  handle: body
+                  field:
+                    type: bard
+                    display: Body
+                    container: assets
+                    remove_empty_nodes: false
+                    bts_pins:
+                      - icon
+                      - footnote
+                    buttons:
+                      - bts_pins
+                      - bold
+                      - italic

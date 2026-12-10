@@ -1,0 +1,15 @@
+{{ partial:heading }}
+
+{{ replicator }}
+    {{ partial:field heading="Replicator set {count}" :value="body" }}
+{{ /replicator }}
+
+{{ grid }}
+    {{ partial:field heading="Grid row {count}" :value="body" }}
+{{ /grid }}
+
+{{ content }}
+    {{ if type == 'text' }}
+        {{ partial:field heading="Bard set {count}" :value="body" }}
+    {{ /if }}
+{{ /content }}

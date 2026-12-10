@@ -21,6 +21,7 @@ Every template renders each Bard field twice through `_field.antlers.html`: once
 | `/tests/attributes` | pro | Standard attributes (`level`, `href`, `target`, `rel`, `language`, `start`), extra rendered attributes (`id`, `reversed`), a class mapped select (`align`), and a toggle with `values` (`pull`) |
 | `/tests/hidden` | free | A hidden block, which should be absent from both the rendered output and the source |
 | `/tests/defaults` | free | Unstyled elements picking up the `standard` defaults group, and a second field on the `article` group via `bts_defaults` |
+| `/tests/nested` | pro | Icon and footnote pins in a Bard nested in two Replicator sets, two Grid rows and two Bard sets, each pair with different values, to check pin labels and field paths when the parent rows are reordered |
 | `/tests/groups` | pro | Grouped styles and pins: one field drawing from every test group (six style groups, so headings only stick to the top), one from five style groups (the most that stack along the bottom), and one from a single group so neither menu shows groups |
 
 The home page at `/` lists them all, driven by each entry's `summary` field.
