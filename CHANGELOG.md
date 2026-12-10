@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.1 (2026-12-10)
+
+- [fix] Pin labels and fields going out of step with their pins when content before them changes, or their Replicator set or Grid row moves
+- [fix] Pins added or pasted together sharing field data, and pins pasted from another field getting the wrong data
+- [fix] Pin labels not updating after undo and redo
+- [fix] Undo stepping through invisible pin changes after the editor loads
+
 ## 4.3.0 (2026-11-13)
 
 - [new] Styles menu groups
