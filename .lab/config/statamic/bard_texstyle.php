@@ -392,9 +392,13 @@ return [
         |
         */
 
-        'demos' => [
-            'display' => 'Demos',
+        'demo_headings' => [
+            'display' => 'Headings',
             'styles' => [
+
+                'h1' => true,
+                'h2' => true,
+                'h3' => true,
 
                 'headline' => [
                     'type' => 'heading',
@@ -406,6 +410,15 @@ return [
                     'cp_badge' => true,
                 ],
 
+            ],
+        ],
+
+        'demo_text' => [
+            'display' => 'Text',
+            'styles' => [
+
+                'bts_paragraph' => true,
+
                 'standfirst' => [
                     'type' => 'paragraph',
                     'name' => 'Standfirst',
@@ -413,26 +426,6 @@ return [
                     'icon' => null,
                     'class' => 'standfirst',
                     'cp_css' => 'font-size: 1.1em; color: #4b5563',
-                    'cp_badge' => true,
-                ],
-
-                'tick_list' => [
-                    'type' => 'unordered_list',
-                    'name' => 'Tick List',
-                    'ident' => null,
-                    'icon' => 'checkmark',
-                    'class' => 'tick-list',
-                    'cp_css' => 'list-style-type: "\\2713  "',
-                    'cp_badge' => true,
-                ],
-
-                'steps' => [
-                    'type' => 'ordered_list',
-                    'name' => 'Steps',
-                    'ident' => null,
-                    'icon' => 'list-ol',
-                    'class' => 'steps',
-                    'cp_css' => 'list-style-type: decimal-leading-zero',
                     'cp_badge' => true,
                 ],
 
@@ -455,6 +448,43 @@ return [
                     'cp_css' => 'font-weight: 600; text-decoration: none; border: 1px solid currentColor; padding: 0.05em 0.45em; border-radius: 4px',
                     'cp_badge' => false,
                 ],
+
+            ],
+        ],
+
+        'demo_lists' => [
+            'display' => 'Lists',
+            'styles' => [
+
+                'unorderedlist' => true,
+                'orderedlist' => true,
+
+                'tick_list' => [
+                    'type' => 'unordered_list',
+                    'name' => 'Tick List',
+                    'ident' => null,
+                    'icon' => 'checkmark',
+                    'class' => 'tick-list',
+                    'cp_css' => 'list-style-type: "\\2713  "',
+                    'cp_badge' => true,
+                ],
+
+                'steps' => [
+                    'type' => 'ordered_list',
+                    'name' => 'Steps',
+                    'ident' => null,
+                    'icon' => 'list-ol',
+                    'class' => 'steps',
+                    'cp_css' => 'list-style-type: decimal-leading-zero',
+                    'cp_badge' => true,
+                ],
+
+            ],
+        ],
+
+        'demo_blocks' => [
+            'display' => 'Blocks',
+            'styles' => [
 
                 'tip' => [
                     'type' => 'div',

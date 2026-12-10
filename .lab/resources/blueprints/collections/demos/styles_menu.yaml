@@ -24,6 +24,7 @@ fields:
         - h2
         - h3
         - headline
+        - bts_paragraph
         - standfirst
         - unorderedlist
         - tick_list
