@@ -19,7 +19,7 @@
             class="absolute"
             :wrap-slot="false"
             v-model:open="panelActive"
-            v-if="!isInvalid && !isUnknown"
+            v-if="!isInvalid && !isUnknown && path"
         >
             <template #trigger>
                 <div class="bts-pin-button" v-tooltip="display">
@@ -120,9 +120,9 @@ export default {
 
     mounted() {
         watch(
-            () => ! this.isUnknown && this.path,
-            (path) => {
-                if (! path) {
+            () => ! this.isUnknown && this.path && this.fieldPathPrefix,
+            (fieldPathPrefix) => {
+                if (! fieldPathPrefix) {
                     return;
                 }
 
